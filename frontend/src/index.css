@@ -1,0 +1,319 @@
+/*
+    Notes importantes concernant ce CSS
+
+    On définit dans :root toutes nos variables principales. 
+    Un rappel important : ces variables ne sont pas à utiliser directement dans les composants.
+    Elles sont référencées dans les thèmes avec var(--...)
+
+    Il faut utiliser dans les composants les valeurs "primary", "secondary"... pour garder une cohérence.
+
+    Dans @theme, Tailwind compilera les classes en utilitaires.
+    Plus d'infos dans la doc Tailwind : https://tailwindcss.com/docs/theme
+
+    Les noms ne sont pas laissés au hasard : 
+    --color-... est nécessaire pour que Tailwind détecte qu'il s'agit d'une couleur, par exemple.
+    Cette couleur pourra être appliquer aux bordures, aux backgrounds, aux textes....
+    Et ainsi de suite.
+
+    J'ai choisi ici 4 couleurs pour le thème :
+    - cobalt    : bleu indigo profond
+    - jade      : vert émeraude
+    - ember     : orange brûlé / terra cotta
+    - amethyst  : violet améthyste
+
+    Certaines couleurs sont neutres et partagées.
+    Elles servent surtout en couleur de fond et pour surélever les composants.
+*/
+
+@import "tailwindcss";
+
+:root {
+    /* Cobalt — bleu indigo profond */
+    --cobalt-subtle: oklch(97% 0.02 255);
+    --cobalt-tint:   oklch(93% 0.06 255);
+    --cobalt-soft:   oklch(73% 0.15 255);
+    --cobalt-base:   oklch(50% 0.24 255);
+    --cobalt-strong: oklch(33% 0.18 255);
+    --cobalt-deep:   oklch(16% 0.08 255);
+
+    /* Jade — vert émeraude */
+    --jade-subtle: oklch(97% 0.02 162);
+    --jade-tint:   oklch(92% 0.06 162);
+    --jade-soft:   oklch(74% 0.14 162);
+    --jade-base:   oklch(52% 0.20 162);
+    --jade-strong: oklch(34% 0.14 162);
+    --jade-deep:   oklch(17% 0.05 162);
+
+    /* Ember — orange brûlé */
+    --ember-subtle: oklch(98% 0.02 35);
+    --ember-tint:   oklch(94% 0.06 35);
+    --ember-soft:   oklch(79% 0.16 35);
+    --ember-base:   oklch(60% 0.22 35);
+    --ember-strong: oklch(40% 0.18 35);
+    --ember-deep:   oklch(20% 0.08 35);
+
+    /* Amethyst — violet améthyste */
+    --amethyst-subtle: oklch(97% 0.02 305);
+    --amethyst-tint:   oklch(93% 0.05 305);
+    --amethyst-soft:   oklch(73% 0.14 305);
+    --amethyst-base:   oklch(51% 0.22 305);
+    --amethyst-strong: oklch(33% 0.16 305);
+    --amethyst-deep:   oklch(17% 0.07 305);
+
+    /* Tons neutres partagés */
+    --color-white: oklch(100% 0 0);
+    --color-black: oklch(5% 0 0);
+}
+
+@theme {
+    --color-primary: var(--theme-primary);
+    --color-primary-content: var(--theme-primary-content);
+
+    --color-secondary: var(--theme-secondary);
+    --color-secondary-content: var(--theme-secondary-content);
+
+    --color-accent: var(--theme-accent);
+    --color-accent-content: var(--theme-accent-content);
+
+    --color-neutral: var(--theme-neutral);
+    --color-neutral-content: var(--theme-neutral-content);
+
+    --color-base-100: var(--theme-base-100);
+    --color-base-200: var(--theme-base-200);
+    --color-base-300: var(--theme-base-300);
+    --color-base-content: var(--theme-base-content);
+
+    /* Pour les toasts par exemple : identiques d'un thème à l'autre */
+    --color-success: oklch(60% 0.18 155);
+    --color-warning: oklch(72% 0.20 75);
+    --color-error: oklch(55% 0.24 25);
+    --color-info: oklch(60% 0.18 240);
+
+    --font-display: var(--theme-font-display);
+    --font-body: var(--theme-font-body);
+    --font-mono: var(--theme-font-mono);
+
+    --radius-sm: var(--theme-radius-sm);
+    --radius-md: var(--theme-radius-md);
+    --radius-lg: var(--theme-radius-lg);
+    --radius-full: 9999px;
+
+    --shadow-sm: var(--theme-shadow-sm);
+    --shadow-md: var(--theme-shadow-md);
+}
+
+[data-theme="cobalt"] {
+    --theme-primary: var(--cobalt-base);
+    --theme-primary-content: var(--color-white);
+
+    --theme-secondary: var(--cobalt-soft);
+    --theme-secondary-content: var(--color-white);
+
+    --theme-accent: oklch(70% 0.18 210);
+    --theme-accent-content: var(--cobalt-deep);
+
+    --theme-neutral: var(--cobalt-strong);
+    --theme-neutral-content: var(--color-white);
+
+    --theme-base-100: var(--color-white);
+    --theme-base-200: var(--cobalt-subtle);
+    --theme-base-300: var(--cobalt-tint);
+    --theme-base-content: var(--cobalt-deep);
+
+    --theme-font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+    --theme-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --theme-font-mono: ui-monospace, "Cascadia Code", monospace;
+
+    --theme-radius-sm: 0.375rem;
+    --theme-radius-md: 0.75rem;
+    --theme-radius-lg: 1.25rem;
+
+    --theme-shadow-sm: 0 1px 3px oklch(from var(--cobalt-base) l c h / 0.10);
+    --theme-shadow-md: 0 4px 12px oklch(from var(--cobalt-base) l c h / 0.14);
+}
+
+[data-theme="jade"] {
+    --theme-primary: var(--jade-base);
+    --theme-primary-content: var(--color-white);
+
+    --theme-secondary: var(--jade-soft);
+    --theme-secondary-content: var(--color-white);
+
+    --theme-accent: oklch(72% 0.16 130);
+    --theme-accent-content: var(--jade-deep);
+
+    --theme-neutral: var(--jade-strong);
+    --theme-neutral-content: var(--color-white);
+
+    --theme-base-100: var(--color-white);
+    --theme-base-200: var(--jade-subtle);
+    --theme-base-300: var(--jade-tint);
+    --theme-base-content: var(--jade-deep);
+
+    --theme-font-display: "Merriweather", Georgia, "Times New Roman", serif;
+    --theme-font-body: "Source Sans 3", system-ui, sans-serif;
+    --theme-font-mono: ui-monospace, "Cascadia Code", monospace;
+
+    --theme-radius-sm: 0.5rem;
+    --theme-radius-md: 1rem;
+    --theme-radius-lg: 1.5rem;
+
+    --theme-shadow-sm: 0 1px 3px oklch(from var(--jade-base) l c h / 0.10);
+    --theme-shadow-md: 0 4px 12px oklch(from var(--jade-base) l c h / 0.14);
+}
+
+[data-theme="ember"] {
+    --theme-primary: var(--ember-base);
+    --theme-primary-content: var(--color-white);
+
+    --theme-secondary: var(--ember-strong);
+    --theme-secondary-content: var(--color-white);
+
+    --theme-accent: oklch(72% 0.20 55);
+    --theme-accent-content: var(--ember-deep);
+
+    --theme-neutral: var(--ember-deep);
+    --theme-neutral-content: var(--color-white);
+
+    --theme-base-100: var(--color-white);
+    --theme-base-200: var(--ember-subtle);
+    --theme-base-300: var(--ember-tint);
+    --theme-base-content: var(--ember-deep);
+
+    --theme-font-display: "Nunito", "Varela Round", ui-rounded, system-ui, sans-serif;
+    --theme-font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+    --theme-font-mono: ui-monospace, "Cascadia Code", monospace;
+
+    --theme-radius-sm: 0.5rem;
+    --theme-radius-md: 1rem;
+    --theme-radius-lg: 2rem;
+
+    --theme-shadow-sm: 0 2px 4px oklch(from var(--ember-base) l c h / 0.14);
+    --theme-shadow-md: 0 6px 18px oklch(from var(--ember-base) l c h / 0.18);
+}
+
+[data-theme="amethyst"] {
+    --theme-primary: var(--amethyst-base);
+    --theme-primary-content: var(--color-white);
+
+    --theme-secondary: var(--amethyst-strong);
+    --theme-secondary-content: var(--color-white);
+
+    --theme-accent: oklch(70% 0.18 280);
+    --theme-accent-content: var(--amethyst-deep);
+
+    --theme-neutral: var(--amethyst-strong);
+    --theme-neutral-content: var(--color-white);
+
+    --theme-base-100: var(--amethyst-subtle);
+    --theme-base-200: var(--amethyst-tint);
+    --theme-base-300: oklch(88% 0.08 305);
+    --theme-base-content: var(--amethyst-deep);
+
+    --theme-font-display: "Cormorant Garamond", "Garamond", Georgia, serif;
+    --theme-font-body: Optima, Candara, system-ui, sans-serif;
+    --theme-font-mono: ui-monospace, "Cascadia Code", monospace;
+
+    --theme-radius-sm: 0.25rem;
+    --theme-radius-md: 0.5rem;
+    --theme-radius-lg: 0.875rem;
+
+    --theme-shadow-sm: 0 1px 4px oklch(from var(--amethyst-base) l c h / 0.12);
+    --theme-shadow-md: 0 4px 16px oklch(from var(--amethyst-base) l c h / 0.16);
+}
+
+@layer base {
+    html {
+        font-family: var(--font-body);
+        color: var(--color-base-content);
+        background-color: var(--color-base-100);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    #app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    main {
+        /* Pour que ce bloc prenne le plus de hauteur possible
+        et pousse le footer en bas de la page même si le contenu est vide
+        */
+        flex: 1;
+        padding: 2em;
+    }
+
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
+    h3 { font-size: 1.4rem; }
+    h4 { font-size: 1.3rem; }
+    h5 { font-size: 1.1rem; }
+    h6 { font-size: 1rem; }
+    
+    code {
+        display: inline-flex;
+        padding: var(--spacing) calc(4 * var(--spacing));
+        margin: 1em auto;
+        min-width: 30vw;
+        background-color: var(--color-primary);
+        color: var(--color-primary-content);
+        font-family: var(--font-mono);
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            color 0.15s ease;
+    }
+}
+
+@layer components {
+    .input {
+        @apply w-full border border-base-300 rounded-sm p-2 text-sm text-base-content bg-base-100;
+    }
+
+    .btn {
+        @apply px-4 py-2 rounded-sm text-sm font-medium cursor-pointer;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-primary-content hover:opacity-90;
+    }
+
+    .btn-secondary {
+        @apply bg-secondary text-secondary-content hover:opacity-90;
+    }
+    .table {
+        @apply w-full border-collapse border border-base-300 rounded-md overflow-hidden;
+    }
+
+    .table thead {
+        @apply bg-primary text-primary-content;
+    }
+
+    .table th {
+        @apply p-3 text-left font-semibold;
+    }
+
+    .table tbody tr {
+        @apply border-b border-base-300 hover:bg-base-200 transition-colors;
+    }
+
+    .table td {
+        @apply p-3 text-base-content;
+    }
+
+    .table tbody tr:last-child {
+        @apply border-b-0;
+    }
+}

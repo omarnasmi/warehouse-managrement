@@ -1,0 +1,60 @@
+# Node.js dependencies
+/node_modules/
+frontend/node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Build artifacts
+dist/
+frontend/dist/
+frontend/dist-ssr/
+build/
+
+# Testing
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Lock files
+package-lock.json
+frontend/package-lock.json
+yarn.lock
+frontend/yarn.lock
+
+# Docker
+docker-compose.yml
+
+# JetBrains IDE (.gitignore ignore)
+*.iml
+*.iws
+*.ipr
+
+# Editor local settings
+*.local
